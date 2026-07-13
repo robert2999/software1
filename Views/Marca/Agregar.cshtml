@@ -1,0 +1,28 @@
+﻿@using WebApplication6.Models
+@model WebApplication6.Models.MarcaCLS
+@{
+    ViewBag.Title = "Agregar";
+}
+<div>
+<h2>Agregar</h2>
+<div>
+    @using (Html.BeginForm("Agregar", "Marca", FormMethod.Post))
+    {
+        <div>
+            @Html.LabelFor(p => p.nombre)
+            @Html.TextBoxFor(p => p.nombre, new { @class = "form-control" })
+            @Html.ValidationMessage("nombre", new { @class = "text-danger" })
+        </div>
+        <div>
+            @Html.LabelFor(p => p.descripcion)
+            @Html.TextBoxFor(p => p.descripcion, new { @class = "form-control" })
+            @Html.ValidationMessage("descripcion", new { @class = "text-danger" })
+        </div>
+        <br />
+        <div style="margin:auto">
+            <input type="submit" class="btn btn-primary" value="Guardar" />
+        </div>
+        
+    }
+</div>
+</div>

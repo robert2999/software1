@@ -1,0 +1,58 @@
+@using WebApplication6.Models;
+@model List<WebApplication6.Models.EmpleadoCLS>
+@{
+    ViewBag.Title = "Index";
+}
+@Html.ActionLink("Agregar", "Agregar", "Empleado",null, new {@class= "btn btn-primary"})
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Tabla de Empleados</h2>
+    <span class="badge bg-primary fs-6">Total: @(Model?.Count ?? 0)</span>
+</div>
+<table class="table table-striped table-bordered table-hover align-middle">
+    <thead class="table-dark">
+    <td>
+        @Html.LabelFor(p => Model[0].idempleado)
+    </td>
+    <td>
+        @Html.LabelFor(p => Model[0].nombre)
+    </td>
+    <td>
+        @Html.LabelFor(p => Model[0].appellidoPaterno)
+    </td>
+    <td>
+        @Html.LabelFor(p => Model[0].apmaterno)
+    </td>
+    <td>
+        @Html.LabelFor(p => Model[0].nombreTipoContrato)
+    </td>
+    <td>
+        @Html.LabelFor(p => Model[0].nombreTipoUsuario)
+    </td>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @item.idempleado
+                </td>
+                <td>
+                    @item.nombre
+                </td>
+                <td>
+                    @item.appellidoPaterno
+                </td>
+                <td>
+                    @item.apmaterno
+                </td>
+                <td>
+                    @item.nombreTipoContrato
+                </td>
+                <td>
+                    @item.nombreTipoUsuario
+                </td>
+            </tr>
+        }
+    </tbody>
+
+</table>

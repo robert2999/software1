@@ -1,0 +1,54 @@
+﻿@using WebApplication6.Models;
+@model EmpleadoCLS
+@{
+    ViewBag.Title = "Agregar";
+    List<SelectListItem> listasexo = (List<SelectListItem>)ViewBag.listaSexo;
+    List<SelectListItem> listatipousuario = (List<SelectListItem>)ViewBag.listaUsuario;
+    List<SelectListItem> listatipocontrato = (List<SelectListItem>)ViewBag.listaContrato;
+}
+
+<h2>Agregar</h2>
+@using (Html.BeginForm("Agregar", "Empleado", FormMethod.Post))
+{
+    <div>
+        @Html.LabelFor(p => p.nombre)
+        @Html.TextBoxFor(p => p.nombre, new { @class = "form-control" })
+        @Html.ValidationMessageFor(p=>p.nombre," ",new { @class = "text-danger" })
+    </div>
+    <div>
+        @Html.LabelFor(p => p.appellidoPaterno)
+        @Html.TextBoxFor(p => p.appellidoPaterno, new { @class = "form-control" })
+        @Html.ValidationMessageFor(p => p.appellidoPaterno, " ", new { @class = "text-danger" })
+    </div>
+    <div>
+        @Html.LabelFor(p => p.apmaterno)
+        @Html.TextBoxFor(p => p.apmaterno, new { @class = "form-control" })
+        @Html.ValidationMessageFor(p => p.apmaterno, " ", new { @class = "text-danger" })
+    </div>
+    <div>
+        @Html.LabelFor(p => p.fechacontrato)
+        @Html.EditorFor(p => p.fechacontrato, new { htmlAttributes = new { @class = "form-control" } })
+        @Html.ValidationMessageFor(p => p.fechacontrato, " ", new { @class = "text-danger" })
+    </div>
+    <div>
+        @Html.LabelFor(p => p.sueldo)
+        @Html.TextBoxFor(p => p.sueldo, new { @class = "form-control" })
+        @Html.ValidationMessageFor(p => p.sueldo, " ", new { @class = "text-danger" })
+    </div>
+    <div>
+        @Html.LabelFor(p => p.nombreTipoUsuario)
+        @Html.DropDownListFor(p => p.iddtipousurio, listatipousuario, "Seleccion un tipo de usuario", new { @class = "form-control" })
+        @Html.ValidationMessageFor(p => p.iddtipousurio, " ", new { @class = "text-danger" })
+    </div>
+    <div>
+        @Html.LabelFor(p => p.nombreTipoContrato)
+        @Html.DropDownListFor(p => p.iddtipocontrato, listatipocontrato, "Seleccione un tipo de contrato", new { @class = "form-control" })
+        @Html.ValidationMessageFor(p => p.iddtipocontrato, " ", new { @class = "text-danger" })
+    </div>
+    <div>
+        @Html.LabelFor(p => p.iddtiposexo)
+        @Html.DropDownListFor(p => p.iddtiposexo, listasexo, "Seleccione un sexo", new { @class = "form-control" })
+        @Html.ValidationMessageFor(p => p.iddtiposexo, " ", new { @class = "text-danger" })
+    </div>
+    <input type="submit"  value="Enviar" class="btn btn-primary" />
+}

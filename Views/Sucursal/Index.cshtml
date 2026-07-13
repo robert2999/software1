@@ -1,0 +1,31 @@
+﻿@model List<WebApplication6.Models.SucursalCLS>
+@{
+    ViewBag.Title = "Index";
+}
+@Html.ActionLink("Agregar", "Agregar", "Sucursal", null, new {@class="btn btn-primary"})
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Tabla de Sucursales</h2>
+    <span class="badge bg-primary fs-6">Total: @Model.Count()</span>
+</div>
+
+    <table class="table table-striped table-bordered table-hover align-middle">
+        <thead class="table-dark">
+        <td class="text-center">@Html.LabelFor(p => Model[0].iidsucursal)</td>
+        <td class="text-center">@Html.LabelFor(p => Model[0].nombre)</td>
+        <td class="text-center">@Html.LabelFor(p => Model[0].telefono)</td>
+        <td class="text-center">@Html.LabelFor(p => Model[0].email)</td>
+        </thead>
+        <tbody>
+            @foreach (var it in Model)
+            {
+                <tr class="text-center">
+                    <td>@it.iidsucursal</td>
+                    <td>@it.nombre</td>
+                    <td>@it.telefono</td>
+                    <td>@it.email</td>
+                </tr class="text-center">
+            }
+        </tbody>
+
+    </table>
+

@@ -1,0 +1,81 @@
+@{
+    ViewBag.Title = "Pantalla principal";
+}
+
+<div class="jumbotron mt-4">
+    <h1 class="display-5">Bienvenido a BusTracka</h1>
+
+    <p class="lead">
+        Hola, @Session["NombreUsuario"]. Usted ha iniciado sesion correctamente.
+    </p>
+
+    <hr class="my-4" />
+
+    <p>
+        Desde esta pantalla principal puede acceder a los modulos disponibles del sistema.
+    </p>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h4>Viajes</h4>
+                <p>Consultar y gestionar viajes disponibles.</p>
+                @Html.ActionLink("Ir a viajes", "Index", "Viaje", null, new { @class = "btn btn-primary" })
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h4>Buses</h4>
+                <p>Visualizar y administrar buses registrados.</p>
+                @Html.ActionLink("Ir a buses", "Index", "Bus", null, new { @class = "btn btn-primary" })
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h4>Clientes</h4>
+                <p>Consultar la informacion de clientes registrados.</p>
+                @Html.ActionLink("Ir a clientes", "Index", "Cliente", null, new { @class = "btn btn-primary" })
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-2">
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h4>Sucursales</h4>
+                <p>Administrar sucursales del sistema.</p>
+                @Html.ActionLink("Ir a sucursales", "Index", "Sucursal", null, new { @class = "btn btn-secondary" })
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h4>Marcas</h4>
+                <p>Gestionar marcas de buses.</p>
+                @Html.ActionLink("Ir a marcas", "Index", "Marca", null, new { @class = "btn btn-secondary" })
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h4>Sesion</h4>
+                <p>Cerrar la sesion actual del usuario.</p>
+                @Html.ActionLink("Cerrar sesion", "Logout", "Account", null, new { @class = "btn btn-danger" })
+            </div>
+        </div>
+    </div>
+</div>

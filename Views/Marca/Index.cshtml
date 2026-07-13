@@ -1,0 +1,139 @@
+@model List<WebApplication6.Models.MarcaCLS>
+@{
+  ViewBag.Title = "Index";
+}
+@Html.ActionLink("Agregar", "Agregar", "Marca", null, new { @class = "btn btn-primary" })
+<div class="container py-4">
+
+  <!-- Encabezado principal -->
+  <div class="p-4 p-md-5 mb-4 rounded-4 text-white shadow"
+       style="background: linear-gradient(135deg, #0d6efd, #0b1f44);">
+    <div class="row align-items-center">
+      <div class="col-md-8">
+        <h1 class="fw-bold mb-2">Gestion de Marcas de Transporte</h1>
+        <p class="mb-0 fs-5 opacity-75">
+          Administra las marcas de buses y vehiculos registrados en el sistema de transporte.
+        </p>
+      </div>
+      <div class="col-md-4 text-md-end mt-3 mt-md-0">
+        <span class="badge bg-light text-primary fs-5 px-4 py-3 rounded-pill shadow-sm">
+          Total: @Model.Count()
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tarjetas resumen -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm rounded-4 h-100">
+        <div class="card-body">
+          <h6 class="text-muted mb-2">Modulo</h6>
+          <h4 class="fw-bold mb-0">Marcas</h4>
+          <small class="text-secondary">Catalogo de fabricantes</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm rounded-4 h-100">
+        <div class="card-body">
+          <h6 class="text-muted mb-2">Registros</h6>
+          <h4 class="fw-bold mb-0">@Model.Count()</h4>
+          <small class="text-secondary">Marcas registradas</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm rounded-4 h-100">
+        <div class="card-body">
+          <h6 class="text-muted mb-2">Estado</h6>
+          <h4 class="fw-bold text-success mb-0">Activo</h4>
+          <small class="text-secondary">Sistema operativo</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra de acciones -->
+  <div class="card border-0 shadow-sm rounded-4 mb-4">
+    <div class="card-body">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-6">
+          @Html.ActionLink("Agregar Nueva Marca", "Agregar", "Marca", null, new { @class = "btn btn-primary btn-lg rounded-pill px-4" })
+        </div>
+        <div class="col-md-6">
+          <input type="text" id="buscadorMarca" class="form-control form-control-lg rounded-pill"
+                 placeholder="Buscar por nombre o descripcion..." />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabla -->
+  <div class="card border-0 shadow rounded-4 overflow-hidden">
+    <div class="card-header bg-dark text-white py-3">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <h4 class="mb-0 fw-semibold">Listado de Marcas</h4>
+        <span class="badge bg-primary px-3 py-2 rounded-pill">Gestion de Transporte</span>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0" id="tablaMarcas">
+        <thead class="table-primary">
+          <tr>
+            <th class="text-center">@Html.DisplayNameFor(p => Model[0].iidmarca)</th>
+            <th class="text-center">@Html.DisplayNameFor(p => Model[0].nombre)</th>
+            <th class="text-center">@Html.DisplayNameFor(p => Model[0].descripcion)</th>
+            <th class="text-center" style="width:160px;">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (Model != null && Model.Count > 0)
+          {
+            foreach (var item in Model)
+            {
+              <tr>
+                <td class="text-center fw-bold">@item.iidmarca</td>
+                <td class="text-center">
+                  <span class="badge bg-light text-dark border px-3 py-2 rounded-pill">
+                    @item.nombre
+                  </span>
+                </td>
+                <td>@item.descripcion</td>
+                <td class="text-center">
+                  <div class="d-flex justify-content-center gap-2 flex-wrap">
+                    @Html.ActionLink("Editar", "Editar", "Marca", new { id = item.iidmarca }, new { @class = "btn btn-sm btn-outline-primary rounded-pill" })
+                    @Html.ActionLink("Eliminar", "Eliminar", "Marca", new { id = item.iidmarca }, new { @class = "btn btn-sm btn-outline-danger rounded-pill" })
+                  </div>
+                </td>
+              </tr>
+            }
+          }
+          else
+          {
+            <tr>
+              <td colspan="4" class="text-center text-muted py-5">
+                No hay marcas registradas.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card-footer bg-white text-muted">
+      Mostrando <strong>@Model.Count()</strong> registros del modulo de marcas.
+    </div>
+  </div>
+</div>
+
+<script>document.getElementById("buscadorMarca").addEventListener("keyup", function () {
+        const filtro = this.value.toLowerCase();
+        const filas = document.querySelectorAll("#tablaMarcas tbody tr");
+
+        filas.forEach(fila => {
+            const texto = fila.innerText.toLowerCase();
+            fila.style.display = texto.includes(filtro) ? "" : "none";
+        });
+    });</script>

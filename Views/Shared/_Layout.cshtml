@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>@ViewBag.Title - BusTracka</title>
+
+  @Styles.Render("~/Content/css")
+  @Scripts.Render("~/bundles/modernizr")
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+      @if (Session["IdUsuario"] != null)
+      {
+        @Html.ActionLink("BusTracka", "Index", "Principal", new { area = "" }, new { @class = "navbar-brand" })
+      }
+      else
+      {
+        @Html.ActionLink("BusTracka", "Login", "Account", new { area = "" }, new { @class = "navbar-brand" })
+      }
+
+      <div class="collapse navbar-collapse">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          @if (Session["IdUsuario"] != null)
+          {
+            <li class="nav-item">
+              @Html.ActionLink("Inicio", "Index", "Principal", null, new { @class = "nav-link" })
+            </li>
+
+            <li class="nav-item">
+              @Html.ActionLink("Viajes", "Index", "Viaje", null, new { @class = "nav-link" })
+            </li>
+
+            <li class="nav-item">
+              @Html.ActionLink("Buses", "Index", "Bus", null, new { @class = "nav-link" })
+            </li>
+
+            <li class="nav-item">
+              @Html.ActionLink("Clientes", "Index", "Cliente", null, new { @class = "nav-link" })
+            </li>
+
+            <li class="nav-item">
+              @Html.ActionLink("Sucursales", "Index", "Sucursal", null, new { @class = "nav-link" })
+            </li>
+
+            <li class="nav-item">
+              @Html.ActionLink("Marcas", "Index", "Marca", null, new { @class = "nav-link" })
+            </li>
+          }
+        </ul>
+
+        <ul class="navbar-nav ms-auto">
+          @if (Session["IdUsuario"] != null)
+          {
+            <li class="nav-item">
+              <span class="navbar-text me-3">
+                Usuario: @Session["NombreUsuario"]
+              </span>
+            </li>
+
+            <li class="nav-item">
+              @Html.ActionLink("Cerrar sesion", "Logout", "Account", null, new { @class = "nav-link" })
+            </li>
+          }
+          else
+          {
+            <li class="nav-item">
+              @Html.ActionLink("Iniciar sesion", "Login", "Account", null, new { @class = "nav-link" })
+            </li>
+
+            <li class="nav-item">
+              @Html.ActionLink("Registrarse", "Registro", "Account", null, new { @class = "nav-link" })
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container body-content">
+    @RenderBody()
+
+    <hr />
+
+    <footer>
+      <p>&copy; @DateTime.Now.Year - BusTracka</p>
+    </footer>
+  </div>
+
+  @Scripts.Render("~/bundles/jquery")
+  @Scripts.Render("~/bundles/bootstrap")
+  @RenderSection("scripts", required: false)
+</body>
+</html>

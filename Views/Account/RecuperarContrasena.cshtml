@@ -1,0 +1,59 @@
+@model WebApplication6.Models.RecuperarContrasenaCLS
+
+@{
+  ViewBag.Title = "Recuperar contrasena";
+}
+
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card shadow-sm mt-4">
+      <div class="card-body">
+        <h2 class="text-center mb-3">BusTracka</h2>
+        <h4 class="text-center mb-4">Recuperar contrasena</h4>
+
+        <p class="text-muted text-center">
+          Ingrese su usuario, correo registrado y una nueva contrasena.
+        </p>
+
+        @using (Html.BeginForm("RecuperarContrasena", "Account", FormMethod.Post))
+        {
+          @Html.AntiForgeryToken()
+
+          @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+          <div class="form-group mb-3">
+            @Html.LabelFor(m => m.NombreUsuario)
+            @Html.TextBoxFor(m => m.NombreUsuario, new { @class = "form-control", placeholder = "Ingrese su usuario" })
+            @Html.ValidationMessageFor(m => m.NombreUsuario, "", new { @class = "text-danger" })
+          </div>
+
+          <div class="form-group mb-3">
+            @Html.LabelFor(m => m.Email)
+            @Html.TextBoxFor(m => m.Email, new { @class = "form-control", placeholder = "Ingrese su correo", type = "email" })
+            @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+          </div>
+
+          <div class="form-group mb-3">
+            @Html.LabelFor(m => m.NuevaContrasena)
+            @Html.PasswordFor(m => m.NuevaContrasena, new { @class = "form-control", placeholder = "Ingrese nueva contrasena" })
+            @Html.ValidationMessageFor(m => m.NuevaContrasena, "", new { @class = "text-danger" })
+          </div>
+
+          <div class="form-group mb-3">
+            @Html.LabelFor(m => m.ConfirmarContrasena)
+            @Html.PasswordFor(m => m.ConfirmarContrasena, new { @class = "form-control", placeholder = "Confirme nueva contrasena" })
+            @Html.ValidationMessageFor(m => m.ConfirmarContrasena, "", new { @class = "text-danger" })
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100">
+            Actualizar contrasena
+          </button>
+        }
+
+        <div class="text-center mt-3">
+          @Html.ActionLink("Volver al login", "Login", "Account")
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

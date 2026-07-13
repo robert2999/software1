@@ -1,0 +1,186 @@
+@model LuzdelSur.Comercial.WebExtCom.Inversionista.Web.Models.Request.RequestPublicacionPreviaDto
+@using LuzdelSur.Comercial.WebExtCom.Inversionista.Web.Models.Response
+@using LuzdelSur.Comercial.WebExtCom.Inversionista.Web.Helpers
+@{
+    bool esEdicion    = Model.IdPublicacionPrevia.HasValue;
+    ViewBag.Title     = esEdicion ? "Editar Publicación" : "Nueva Publicación";
+    var observacion   = ViewBag.Observacion as ObservacionDto;
+    string campoObs   = ViewBag.CampoObservado as string ?? "";
+
+    // Función helper: agrega clase CSS de error si el campo fue observado
+    Func<string, string> claseError = (campo) =>
+        (observacion != null && campoObs == campo) ? "inv-field-error" : "";
+}
+
+<div class="inv-form-header">
+    <a href="@Url.Action("Index")" class="inv-back">← Volver al listado</a>
+    <h1 class="inv-title">@ViewBag.Title</h1>
+    @if (esEdicion)
+    {
+        <span class="inv-subtitle">ID: @Model.IdPublicacionPrevia</span>
+    }
+</div>
+
+@* Caja de observación (solo si estado R) *@
+@if (observacion != null)
+{
+    <div class="inv-observacion-box">
+        <div class="inv-obs-titulo">⚠ Observación del Aprobador</div>
+        <p>
+            Campo con error: <strong class="inv-obs-tag">@TagHelper.ObtenerEtiquetaLegible(observacion.Tag)</strong>
+        </p>
+        <p class="inv-obs-texto">@observacion.DescripcionObservacion</p>
+        <p class="inv-obs-fecha">Registrado por @observacion.UsuarioCrea el @observacion.FechaCreacion.ToString("dd/MM/yyyy HH:mm")</p>
+    </div>
+}
+
+@using (Html.BeginForm(esEdicion ? "Editar" : "Crear", "Publicacion", FormMethod.Post, new { @class = "inv-form", enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.IdPublicacionPrevia)
+    @Html.HiddenFor(m => m.RutaArchivo)
+
+    <div class="inv-form-grid">
+
+        @* Sección *@
+        <div class="inv-field @claseError("IdSeccion")">
+            @Html.LabelFor(m => m.IdSeccion, "Sección *")
+            @Html.DropDownListFor(m => m.IdSeccion,
+                new SelectList((List<SeccionDto>)ViewBag.Secciones, "IdSeccion", "Descripcion"),
+                "— Seleccionar —", new { @class = "inv-select", id = "sel-seccion", onchange = "onSeccionChange(this.value)" })
+            @Html.ValidationMessageFor(m => m.IdSeccion, "", new { @class = "inv-error-msg" })
+            @if (claseError("IdSeccion") != "")
+            { <span class="inv-field-obs-msg">← Campo observado</span> }
+        </div>
+
+        @* Periodo *@
+        <div class="inv-field @claseError("IdTipoPeriodo")">
+            @Html.LabelFor(m => m.IdTipoPeriodo, "Periodo *")
+            @Html.DropDownListFor(m => m.IdTipoPeriodo,
+                new SelectList((List<PeriodoDto>)ViewBag.Periodos, "IdTipoPeriodo", "Descripcion"),
+                "— Seleccionar —", new { @class = "inv-select", id = "sel-periodo" })
+            @Html.ValidationMessageFor(m => m.IdTipoPeriodo, "", new { @class = "inv-error-msg" })
+            @if (claseError("IdTipoPeriodo") != "")
+            { <span class="inv-field-obs-msg">← Campo observado</span> }
+        </div>
+
+        @* Año *@
+        <div class="inv-field @claseError("Anio")">
+            @Html.LabelFor(m => m.Anio, "Año *")
+            @Html.DropDownListFor(m => m.Anio,
+                new SelectList((List<AnioDto>)ViewBag.Anios, "Anio", "Anio"),
+                "— Seleccionar —", new { @class = "inv-select" })
+            @Html.ValidationMessageFor(m => m.Anio, "", new { @class = "inv-error-msg" })
+            @if (claseError("Anio") != "")
+            { <span class="inv-field-obs-msg">← Campo observado</span> }
+        </div>
+
+        @* Fecha publicación *@
+        <div class="inv-field @claseError("FechaPublicacion")">
+            @Html.LabelFor(m => m.FechaPublicacion, "Fecha de publicación *")
+            @Html.TextBoxFor(m => m.FechaPublicacion, "{0:yyyy-MM-dd}", new { @class = "inv-input", type = "date" })
+            @Html.ValidationMessageFor(m => m.FechaPublicacion, "", new { @class = "inv-error-msg" })
+            @if (claseError("FechaPublicacion") != "")
+            { <span class="inv-field-obs-msg">← Campo observado</span> }
+        </div>
+
+        @* Descripción (full width) *@
+        <div class="inv-field inv-field-full @claseError("Descripcion")">
+            @Html.LabelFor(m => m.Descripcion, "Descripción *")
+            @Html.TextBoxFor(m => m.Descripcion, new { @class = "inv-input" })
+            @Html.ValidationMessageFor(m => m.Descripcion, "", new { @class = "inv-error-msg" })
+            @if (claseError("Descripcion") != "")
+            { <span class="inv-field-obs-msg">← Campo observado</span> }
+        </div>
+
+        @* Archivo PDF *@
+        <div class="inv-field inv-field-full">
+            <label>Archivo PDF *</label>
+            <div class="inv-archivo-wrap">
+                <input type="file" name="archivoUpload" id="archivo-input" class="inv-input-file" accept=".pdf"
+                       onchange="mostrarNombreArchivo(this)" />
+                <input type="hidden" name="nombreArchivo" id="nombre-archivo" />
+                @if (!string.IsNullOrEmpty(Model.RutaArchivo))
+                {
+                    <p class="inv-archivo-actual">
+                        Archivo actual: <a href="@Model.RutaArchivo" target="_blank">Ver PDF actual</a>
+                        <span class="inv-archivo-hint">(subir nuevo para reemplazar)</span>
+                    </p>
+                }
+            </div>
+        </div>
+
+        @* ── Campos Rating (ocultos por defecto, visibles si sección es Rating) ── *@
+        <div id="campos-rating" class="inv-rating-section" style="display:none">
+            <div class="inv-rating-titulo">Información de calificación</div>
+            <div class="inv-form-grid">
+                <div class="inv-field inv-field-full">
+                    @Html.LabelFor(m => m.Empresa, "Empresa calificadora")
+                    @Html.TextBoxFor(m => m.Empresa, new { @class = "inv-input" })
+                </div>
+                <div class="inv-field">
+                    @Html.LabelFor(m => m.Calificacion, "Calificación")
+                    @Html.TextBoxFor(m => m.Calificacion, new { @class = "inv-input" })
+                </div>
+                <div class="inv-field">
+                    @Html.LabelFor(m => m.Perspectiva, "Perspectiva")
+                    @Html.TextBoxFor(m => m.Perspectiva, new { @class = "inv-input" })
+                </div>
+                <div class="inv-field inv-field-full">
+                    <label>Logo empresa</label>
+                    <input type="file" name="archivoLogo" accept=".png,.jpg,.jpeg" class="inv-input-file" />
+                    @Html.HiddenFor(m => m.RutaLogo)
+                </div>
+            </div>
+        </div>
+
+    </div>@* fin inv-form-grid *@
+
+    <div class="inv-form-actions">
+        <button type="submit" class="btn-inv btn-primary">
+            @(esEdicion ? "💾 Guardar cambios" : "💾 Registrar publicación")
+        </button>
+        <a href="@Url.Action("Index")" class="btn-inv btn-outline">Cancelar</a>
+        @if (esEdicion && observacion != null)
+        {
+            <span class="inv-obs-hint">Al guardar, el estado cambiará a Pendiente y la observación quedará levantada.</span>
+        }
+    </div>
+}
+
+@section Scripts {
+<script>
+    // Mostrar nombre de archivo seleccionado
+    function mostrarNombreArchivo(input) {
+        if (input.files && input.files[0]) {
+            document.getElementById('nombre-archivo').value = input.files[0].name;
+        }
+    }
+
+    // Mostrar/ocultar campos Rating y recargar periodos
+    function onSeccionChange(idSeccion) {
+        if (!idSeccion) return;
+
+        // Recargar periodos
+        $.getJSON('@Url.Action("ObtenerPeriodos")', { idSeccion: idSeccion }, function (data) {
+            var sel = $('#sel-periodo').empty().append('<option value="">— Seleccionar —</option>');
+            $.each(data, function (i, p) { sel.append($('<option>').val(p.IdTipoPeriodo).text(p.Descripcion)); });
+        });
+
+        // Detectar si es Rating para mostrar campos extra
+        var secciones = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.Secciones));
+        var seccion   = secciones.find(function(s) { return s.IdSeccion == idSeccion; });
+        if (seccion && seccion.EsRating) {
+            $('#campos-rating').slideDown(200);
+        } else {
+            $('#campos-rating').slideUp(200);
+        }
+    }
+
+    // Al cargar: mostrar campos Rating si la sección ya es Rating
+    $(function() {
+        var idSeccion = $('#sel-seccion').val();
+        if (idSeccion) onSeccionChange(idSeccion);
+    });
+</script>
+}

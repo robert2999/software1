@@ -1,0 +1,174 @@
+@model List<LuzdelSur.Comercial.WebExtCom.Inversionista.Web.Models.Response.PublicacionPreliminarDto>
+@using LuzdelSur.Comercial.WebExtCom.Inversionista.Web.Helpers
+@{
+    ViewBag.Title = "Mantenedor de Publicaciones - Inversionistas";
+    bool esAprobador = ViewBag.EsAprobador ?? false;
+}
+
+<div class="inv-header">
+    <div>
+        <h1 class="inv-title">Publicaciones Inversionistas</h1>
+        <p class="inv-subtitle">Gestión de publicaciones del portal web institucional</p>
+    </div>
+    <div class="inv-header-right">
+        <span class="inv-usuario">
+            @RolHelper.NombreUsuario() &nbsp;|&nbsp;
+            @(esAprobador ? "Aprobador" : "Digitador")
+        </span>
+        @if (RolHelper.EsDigitador())
+        {
+            <a href="@Url.Action("Crear")" class="btn-inv btn-primary">+ Nueva publicación</a>
+        }
+    </div>
+</div>
+
+@* Mensajes flash *@
+@if (TempData["Mensaje"] != null)
+{
+    <div class="inv-alert inv-alert-@TempData["TipoMensaje"]">
+        @TempData["Mensaje"]
+        <button class="inv-alert-close" onclick="this.parentElement.remove()">✕</button>
+    </div>
+}
+
+@* Filtros *@
+@using (Html.BeginForm("Index", "Publicacion", FormMethod.Get, new { @class = "inv-filtros" }))
+{
+    <select name="IdSeccion" class="inv-select" onchange="cargarPeriodos(this.value)">
+        <option value="">— Sección —</option>
+        @foreach (var s in (List<LuzdelSur.Comercial.WebExtCom.Inversionista.Web.Models.Response.SeccionDto>)ViewBag.Secciones)
+        {
+            <option value="@s.IdSeccion">@s.Descripcion</option>
+        }
+    </select>
+    <select name="IdTipoPeriodo" id="sel-periodo" class="inv-select">
+        <option value="">— Periodo —</option>
+    </select>
+    <select name="Anio" id="sel-anio" class="inv-select">
+        <option value="">— Año —</option>
+    </select>
+    <select name="Estado" class="inv-select">
+        <option value="">— Estado —</option>
+        <option value="I">Pendiente</option>
+        <option value="R">Observado</option>
+        <option value="A">Aprobado</option>
+    </select>
+    <input name="Descripcion" class="inv-input" placeholder="Buscar descripción..." />
+    <button type="submit" class="btn-inv btn-secondary">🔍 Buscar</button>
+    <a href="@Url.Action("Index")" class="btn-inv btn-outline">✕ Limpiar</a>
+}
+
+@* Tabla *@
+<div class="inv-table-wrap">
+    <table class="inv-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Sección</th>
+                <th>Periodo</th>
+                <th>Año</th>
+                <th>Descripción</th>
+                <th>Fecha pub.</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model == null || Model.Count == 0)
+            {
+                <tr>
+                    <td colspan="8" class="inv-empty">No se encontraron publicaciones con los filtros aplicados.</td>
+                </tr>
+            }
+            else
+            {
+                foreach (var pub in Model)
+                {
+                    <tr>
+                        <td>@pub.IdPublicacionPrevia</td>
+                        <td>@pub.NombreSeccion</td>
+                        <td>@pub.NombrePeriodo</td>
+                        <td>@pub.Anio</td>
+                        <td>
+                            @pub.Descripcion
+                            @if (pub.Estado == "R" && pub.Observacion != null)
+                            {
+                                <span class="inv-obs-icono" title="@pub.Observacion.DescripcionObservacion">⚠</span>
+                            }
+                        </td>
+                        <td>@pub.FechaPublicacion.ToString("dd/MM/yyyy")</td>
+                        <td>
+                            <span class="inv-badge @EstadoHelper.ObtenerClaseCss(pub.Estado)">
+                                @EstadoHelper.ObtenerEtiqueta(pub.Estado)
+                            </span>
+                        </td>
+                        <td>
+                            <div class="inv-acciones">
+                                @if (EstadoHelper.PuedeEditar(pub.Estado) && RolHelper.EsDigitador())
+                                {
+                                    <a href="@Url.Action("Editar", new { id = pub.IdPublicacionPrevia })" class="btn-inv btn-sm btn-outline" title="Editar">✏️</a>
+                                }
+                                @if (EstadoHelper.PuedeEliminar(pub.Estado) && RolHelper.EsDigitador())
+                                {
+                                    <button class="btn-inv btn-sm btn-danger"
+                                            onclick="confirmarEliminar(@pub.IdPublicacionPrevia, '@pub.Descripcion')"
+                                            title="Eliminar">🗑</button>
+                                }
+                                @if (EstadoHelper.PuedeAprobar(pub.Estado) && esAprobador)
+                                {
+                                    <a href="@Url.Action("Aprobar", new { id = pub.IdPublicacionPrevia })" class="btn-inv btn-sm btn-success" title="Revisar/Aprobar">✅</a>
+                                }
+                                @if (!string.IsNullOrEmpty(pub.RutaArchivo))
+                                {
+                                    <a href="@pub.RutaArchivo" target="_blank" class="btn-inv btn-sm btn-outline" title="Ver PDF">📄</a>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+@* Modal confirmación eliminar *@
+<div id="modal-eliminar" class="inv-modal" style="display:none">
+    <div class="inv-modal-content">
+        <h3>Confirmar eliminación</h3>
+        <p id="modal-eliminar-texto"></p>
+        <div class="inv-modal-actions">
+            @using (Html.BeginForm("Eliminar", "Publicacion", FormMethod.Post, new { id = "form-eliminar" }))
+            {
+                @Html.AntiForgeryToken()
+                <input type="hidden" id="eliminar-id" name="id" />
+                <button type="submit" class="btn-inv btn-danger">Sí, eliminar</button>
+                <button type="button" class="btn-inv btn-outline" onclick="cerrarModal()">Cancelar</button>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    // Cargar periodos y años al cambiar sección
+    function cargarPeriodos(idSeccion) {
+        if (!idSeccion) return;
+        $.getJSON('@Url.Action("ObtenerPeriodos")', { idSeccion: idSeccion }, function (data) {
+            var sel = $('#sel-periodo').empty().append('<option value="">— Periodo —</option>');
+            $.each(data, function (i, p) { sel.append($('<option>').val(p.IdTipoPeriodo).text(p.Descripcion)); });
+        });
+        $.getJSON('@Url.Action("ObtenerAnios")', { idSeccion: idSeccion }, function (data) {
+            var sel = $('#sel-anio').empty().append('<option value="">— Año —</option>');
+            $.each(data, function (i, a) { sel.append($('<option>').val(a.Anio).text(a.Anio)); });
+        });
+    }
+
+    function confirmarEliminar(id, descripcion) {
+        $('#eliminar-id').val(id);
+        $('#modal-eliminar-texto').text('¿Eliminar la publicación "' + descripcion + '"? Esta acción no se puede deshacer.');
+        $('#modal-eliminar').show();
+    }
+
+    function cerrarModal() { $('#modal-eliminar').hide(); }
+</script>
+}

@@ -1,0 +1,97 @@
+@model WebApplication6.Models.RegistroUsuarioCLS
+
+@{
+  ViewBag.Title = "Registro de usuario";
+}
+
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card shadow-sm mt-4">
+      <div class="card-body">
+        <h2 class="text-center mb-3">BusTracka</h2>
+        <h4 class="text-center mb-4">Registro de usuario</h4>
+
+        @using (Html.BeginForm("Registro", "Account", FormMethod.Post))
+        {
+          @Html.AntiForgeryToken()
+
+          @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              @Html.LabelFor(m => m.Nombre)
+              @Html.TextBoxFor(m => m.Nombre, new { @class = "form-control" })
+              @Html.ValidationMessageFor(m => m.Nombre, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-6 mb-3">
+              @Html.LabelFor(m => m.ApellidoPaterno)
+              @Html.TextBoxFor(m => m.ApellidoPaterno, new { @class = "form-control" })
+              @Html.ValidationMessageFor(m => m.ApellidoPaterno, "", new { @class = "text-danger" })
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              @Html.LabelFor(m => m.ApellidoMaterno)
+              @Html.TextBoxFor(m => m.ApellidoMaterno, new { @class = "form-control" })
+              @Html.ValidationMessageFor(m => m.ApellidoMaterno, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-6 mb-3">
+              @Html.LabelFor(m => m.Email)
+              @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email" })
+              @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              @Html.LabelFor(m => m.TelefonoCelular)
+              @Html.TextBoxFor(m => m.TelefonoCelular, new { @class = "form-control" })
+              @Html.ValidationMessageFor(m => m.TelefonoCelular, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-6 mb-3">
+              @Html.LabelFor(m => m.IdSexo)
+              @Html.DropDownListFor(
+                  m => m.IdSexo,
+                  (IEnumerable<SelectListItem>)ViewBag.listaSexo,
+                  new { @class = "form-control" }
+              )
+              @Html.ValidationMessageFor(m => m.IdSexo, "", new { @class = "text-danger" })
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              @Html.LabelFor(m => m.NombreUsuario)
+              @Html.TextBoxFor(m => m.NombreUsuario, new { @class = "form-control" })
+              @Html.ValidationMessageFor(m => m.NombreUsuario, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-4 mb-3">
+              @Html.LabelFor(m => m.Contrasena)
+              @Html.PasswordFor(m => m.Contrasena, new { @class = "form-control" })
+              @Html.ValidationMessageFor(m => m.Contrasena, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-4 mb-3">
+              @Html.LabelFor(m => m.ConfirmarContrasena)
+              @Html.PasswordFor(m => m.ConfirmarContrasena, new { @class = "form-control" })
+              @Html.ValidationMessageFor(m => m.ConfirmarContrasena, "", new { @class = "text-danger" })
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100">
+            Registrarme
+          </button>
+        }
+
+        <div class="text-center mt-3">
+          @Html.ActionLink("Ya tengo cuenta", "Login", "Account")
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
