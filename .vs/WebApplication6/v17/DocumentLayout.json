@@ -3,15 +3,67 @@
   "WorkspaceRootPath": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|c:\\users\\20222\\downloads\\agente_ia\\webapplication6\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|solutionrelative:controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|c:\\users\\20222\\downloads\\agente_ia\\webapplication6\\app_start\\filterconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|solutionrelative:app_start\\filterconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|c:\\users\\20222\\downloads\\agente_ia\\webapplication6\\controllers\\accesocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\app_start\\routeconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|solutionrelative:app_start\\routeconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\app_start\\bundleconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|solutionrelative:app_start\\bundleconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\controllers\\accesocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|solutionrelative:controllers\\accesocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|c:\\users\\20222\\downloads\\agente_ia\\webapplication6\\models\\model1.edmx||{C99AEA30-8E36-4515-B76F-496F5A48A6AA}|",
+      "AbsoluteMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|solutionrelative:controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\controllers\\buscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|solutionrelative:controllers\\buscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\controllers\\principalcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|solutionrelative:controllers\\principalcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\filters\\seguridadattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|solutionrelative:filters\\seguridadattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\models\\recuperarcontrasenacls.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|solutionrelative:models\\recuperarcontrasenacls.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\models\\registrousuariocls.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|solutionrelative:models\\registrousuariocls.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\views\\bus\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|solutionrelative:views\\bus\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\views\\empleado\\agregar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|solutionrelative:views\\empleado\\agregar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|solutionrelative:views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\views\\account\\recuperarcontrasena.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|solutionrelative:views\\account\\recuperarcontrasena.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\views\\account\\registro.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|solutionrelative:views\\account\\registro.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\models\\model1.edmx||{C99AEA30-8E36-4515-B76F-496F5A48A6AA}|",
       "RelativeMoniker": "D:0:0:{C4AB75E8-76D1-468B-AF0C-38D71367398F}|WebApplication6.csproj|solutionrelative:models\\model1.edmx||{C99AEA30-8E36-4515-B76F-496F5A48A6AA}|"
     }
   ],
@@ -22,7 +74,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 60,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Bookmark",
@@ -30,32 +82,104 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Model1.edmx [Diagram1]",
-              "DocumentMoniker": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\Models\\Model1.edmx",
-              "RelativeDocumentMoniker": "Models\\Model1.edmx",
-              "ToolTip": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\Models\\Model1.edmx [Diagram1]",
-              "RelativeToolTip": "Models\\Model1.edmx [Diagram1]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001116|",
-              "WhenOpened": "2026-07-12T22:56:50.71Z",
-              "EditorCaption": " [Diagram1]"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "AccountController.cs",
-              "DocumentMoniker": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\Controllers\\AccountController.cs",
-              "RelativeDocumentMoniker": "Controllers\\AccountController.cs",
-              "ToolTip": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\Controllers\\AccountController.cs",
-              "RelativeToolTip": "Controllers\\AccountController.cs",
-              "ViewState": "AgIAAF8AAAAAAAAAAAAAAGEAAAAbAAAAAAAAAA==",
+              "Title": "FilterConfig.cs",
+              "DocumentMoniker": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\App_Start\\FilterConfig.cs",
+              "RelativeDocumentMoniker": "App_Start\\FilterConfig.cs",
+              "ToolTip": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\App_Start\\FilterConfig.cs",
+              "RelativeToolTip": "App_Start\\FilterConfig.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-12T22:43:46.41Z",
+              "WhenOpened": "2026-07-17T21:20:29.338Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "RouteConfig.cs",
+              "DocumentMoniker": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\App_Start\\RouteConfig.cs",
+              "RelativeDocumentMoniker": "App_Start\\RouteConfig.cs",
+              "ToolTip": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\App_Start\\RouteConfig.cs",
+              "RelativeToolTip": "App_Start\\RouteConfig.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-17T21:20:28.099Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "BusController.cs",
+              "DocumentMoniker": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\Controllers\\BusController.cs",
+              "RelativeDocumentMoniker": "Controllers\\BusController.cs",
+              "ToolTip": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\Controllers\\BusController.cs",
+              "RelativeToolTip": "Controllers\\BusController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-17T21:20:22.559Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "PrincipalController.cs",
+              "DocumentMoniker": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\Controllers\\PrincipalController.cs",
+              "RelativeDocumentMoniker": "Controllers\\PrincipalController.cs",
+              "ToolTip": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\Controllers\\PrincipalController.cs",
+              "RelativeToolTip": "Controllers\\PrincipalController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-17T21:20:21.417Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "BundleConfig.cs",
+              "DocumentMoniker": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\App_Start\\BundleConfig.cs",
+              "RelativeDocumentMoniker": "App_Start\\BundleConfig.cs",
+              "ToolTip": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\App_Start\\BundleConfig.cs*",
+              "RelativeToolTip": "App_Start\\BundleConfig.cs*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-17T21:18:20.179Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "SeguridadAttribute.cs",
+              "DocumentMoniker": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\Filters\\SeguridadAttribute.cs",
+              "RelativeDocumentMoniker": "Filters\\SeguridadAttribute.cs",
+              "ToolTip": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\Filters\\SeguridadAttribute.cs",
+              "RelativeToolTip": "Filters\\SeguridadAttribute.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-17T21:20:19.076Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "RecuperarContrasenaCLS.cs",
+              "DocumentMoniker": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\Models\\RecuperarContrasenaCLS.cs",
+              "RelativeDocumentMoniker": "Models\\RecuperarContrasenaCLS.cs",
+              "ToolTip": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\Models\\RecuperarContrasenaCLS.cs",
+              "RelativeToolTip": "Models\\RecuperarContrasenaCLS.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-17T21:20:15.072Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "Controllers\\AccountController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAG0AAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-12T22:43:46.41Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "AccesoController.cs",
               "DocumentMoniker": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\Controllers\\AccesoController.cs",
               "RelativeDocumentMoniker": "Controllers\\AccesoController.cs",
@@ -63,8 +187,90 @@
               "RelativeToolTip": "Controllers\\AccesoController.cs",
               "ViewState": "AgIAAAcAAAAAAAAAAAAAAA8AAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-12T21:19:03.104Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-12T21:19:03.104Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "RegistroUsuarioCLS.cs",
+              "DocumentMoniker": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\Models\\RegistroUsuarioCLS.cs",
+              "RelativeDocumentMoniker": "Models\\RegistroUsuarioCLS.cs",
+              "ToolTip": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\Models\\RegistroUsuarioCLS.cs",
+              "RelativeToolTip": "Models\\RegistroUsuarioCLS.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-17T21:20:11.991Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\Views\\Bus\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Bus\\Index.cshtml",
+              "ToolTip": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\Views\\Bus\\Index.cshtml",
+              "RelativeToolTip": "Views\\Bus\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-07-17T21:20:05.631Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Agregar.cshtml",
+              "DocumentMoniker": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\Views\\Empleado\\Agregar.cshtml",
+              "RelativeDocumentMoniker": "Views\\Empleado\\Agregar.cshtml",
+              "ToolTip": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\Views\\Empleado\\Agregar.cshtml",
+              "RelativeToolTip": "Views\\Empleado\\Agregar.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-07-17T21:20:00.207Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\Login.cshtml",
+              "ToolTip": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-07-17T21:19:55.496Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "RecuperarContrasena.cshtml",
+              "DocumentMoniker": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\Views\\Account\\RecuperarContrasena.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\RecuperarContrasena.cshtml",
+              "ToolTip": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\Views\\Account\\RecuperarContrasena.cshtml",
+              "RelativeToolTip": "Views\\Account\\RecuperarContrasena.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-07-17T21:19:24.327Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Registro.cshtml",
+              "DocumentMoniker": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\Views\\Account\\Registro.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\Registro.cshtml",
+              "ToolTip": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\Views\\Account\\Registro.cshtml",
+              "RelativeToolTip": "Views\\Account\\Registro.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-07-17T21:19:16.867Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Model1.edmx [Diagram1]",
+              "DocumentMoniker": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\Models\\Model1.edmx",
+              "RelativeDocumentMoniker": "Models\\Model1.edmx",
+              "ToolTip": "C:\\Users\\20222\\Downloads\\agente_IA\\WebApplication6\\Models\\Model1.edmx [Diagram1]",
+              "RelativeToolTip": "Models\\Model1.edmx [Diagram1]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001116|",
+              "WhenOpened": "2026-07-12T22:56:50.71Z"
             }
           ]
         }
